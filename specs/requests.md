@@ -140,7 +140,7 @@ spec.
 ## 2026-11-30
 
 1. **Delete every RC stack; they aren't used.** The 17 `tenancy=RC`
-   stacks of grigri, nu01, presence, rbacr, tabcam and uplink were deleted
-   (log in [infra/cost-log.md](../infra/cost-log.md)). The monitor dropped
+   stacks of grigri, nu01, presence, rbacr, tabcam and uplink were deleted.
+   The monitor dropped
    its 7 `rc.` checks, whose failures had put `nu01-monitor-errors` in
    ALARM, and now checks the 7 GA endpoints ([monitor.md](monitor.md)).

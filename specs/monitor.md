@@ -2,8 +2,8 @@
 
 The `nu01-monitor` stack ([infra/monitor.yaml](../infra/monitor.yaml),
 deployed by hand with [scripts/deploy-monitor.sh](../scripts/deploy-monitor.sh))
-watches every nu01 app's GA host. The RC hosts went with the RC stacks,
-deleted on 2026-11-30 (see [cost-log.md](../infra/cost-log.md)). It replaced the per-project Route 53
+watches every nu01 app's GA host (the RC hosts went with the RC stacks,
+deleted on 2026-11-30). It replaced the per-project Route 53
 health checks (14 of them, about $24/month for their HTTPS and
 string-match options).
 
