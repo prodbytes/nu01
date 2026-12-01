@@ -2,7 +2,8 @@
 
 The `nu01-monitor` stack ([infra/monitor.yaml](../infra/monitor.yaml),
 deployed by hand with [scripts/deploy-monitor.sh](../scripts/deploy-monitor.sh))
-watches every nu01 app, GA and RC. It replaced the per-project Route 53
+watches every nu01 app's GA host. The RC hosts went with the RC stacks,
+deleted on 2026-11-30 (see [cost-log.md](../infra/cost-log.md)). It replaced the per-project Route 53
 health checks (14 of them, about $24/month for their HTTPS and
 string-match options).
 
@@ -28,7 +29,7 @@ string-match options).
   {"url": "https://example.nu01.com/health", "match": "\"status\":\"ok\""},
   ```
 
-  | App | Path (GA and `rc.` host) | Body must contain |
+  | App | Path | Body must contain |
   |---|---|---|
   | presence.nu01.com | `/health` | `"status":"ok"` |
   | grigri.nu01.com | `/app/version.json` | `"app_name":"grigri_app"` |

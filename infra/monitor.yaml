@@ -1,7 +1,8 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >
-  nu01-monitor: uptime checks for every nu01 app, GA and RC, replacing the
-  per-project Route 53 health checks. A Lambda function, run every 5
+  nu01-monitor: uptime checks for every nu01 app's GA host (the RC stacks
+  were deleted on 2026-11-30), replacing the per-project Route 53 health
+  checks. A Lambda function, run every 5
   minutes, fetches each endpoint over HTTPS and wants a 2xx answer and,
   where set, a substring in the body; it fails when any check fails. One
   alarm on its Errors emails the nu01-health topic, and the function adds
@@ -21,19 +22,12 @@ Parameters:
     Default: |
       [
       {"url": "https://presence.nu01.com/health", "match": "\"status\":\"ok\""},
-      {"url": "https://rc.presence.nu01.com/health", "match": "\"status\":\"ok\""},
       {"url": "https://grigri.nu01.com/app/version.json", "match": "\"app_name\":\"grigri_app\""},
-      {"url": "https://rc.grigri.nu01.com/app/version.json", "match": "\"app_name\":\"grigri_app\""},
       {"url": "https://grigri.nu01.com/api/health", "match": "\"ok\":true"},
-      {"url": "https://rc.grigri.nu01.com/api/health", "match": "\"ok\":true"},
       {"url": "https://tabcam.nu01.com/app/version.json", "match": "\"app_name\":\"tabcam_app\""},
-      {"url": "https://rc.tabcam.nu01.com/app/version.json", "match": "\"app_name\":\"tabcam_app\""},
       {"url": "https://rbacr.nu01.com/health"},
-      {"url": "https://rc.rbacr.nu01.com/health"},
       {"url": "https://uplink.nu01.com/"},
-      {"url": "https://rc.uplink.nu01.com/"},
-      {"url": "https://uplink.nu01.com/health", "match": "\"status\": \"ok\""},
-      {"url": "https://rc.uplink.nu01.com/health", "match": "\"status\": \"ok\""}
+      {"url": "https://uplink.nu01.com/health", "match": "\"status\": \"ok\""}
       ]
 
 Resources:
