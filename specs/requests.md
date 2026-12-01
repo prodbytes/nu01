@@ -136,3 +136,11 @@ spec.
    report to timestamped files under `reports/costs/YYYY/MM/` (git-ignored).
    No AWS setup was needed: the `project` and `tenancy` cost allocation tags
    were already active and backfilled ([cost-report.md](cost-report.md)).
+
+## 2026-12-01
+
+1. **Take every saving the cost review found, and keep a log in the
+   repository.** [infra/cost-log.md](../infra/cost-log.md) records the
+   2026-11-30 review (daily cost per project, the expected month), each
+   saving and its status (done, pending, deferred with the reason), and
+   the 2026-11-11 tagging cleanup ([cost-report.md](cost-report.md)).

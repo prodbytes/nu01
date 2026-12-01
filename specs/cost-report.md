@@ -24,3 +24,7 @@ run cost`) reports AWS cost from Cost Explorer (unblended, USD).
   the repository is public.
 - **Cost:** each Cost Explorer request costs $0.01; a report makes four per
   readable account.
+- **Log:** [infra/cost-log.md](../infra/cost-log.md) records each cost
+  review (daily cost per project over 7 days, the expected month, saving
+  opportunities) and what was done about each saving. Unlike the reports,
+  it is tracked: no account ID, totals only.
