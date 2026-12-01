@@ -29,4 +29,5 @@ rotates through nu01's systems.
 - [Monitor](monitor.md): the `nu01-monitor` uptime checks for every nu01
   app, GA and RC, and their alarm email.
 - [Cost report](cost-report.md): AWS cost per profile, project, month and
-  day, written to timestamped files under `reports/costs/`.
+  day, written to timestamped files under `reports/costs/`, and the
+  cost log of reviews and savings.

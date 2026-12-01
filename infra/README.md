@@ -42,3 +42,6 @@ free tiers), against about $24/month for the 14 Route 53 health checks it
 replaced.
 
 The site buckets are kept (`DeletionPolicy: Retain`) if a stack is deleted.
+
+[cost-log.md](cost-log.md) logs the account's cost reviews and the
+savings taken (see [specs/cost-report.md](../specs/cost-report.md)).
