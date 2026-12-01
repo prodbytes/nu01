@@ -16,8 +16,8 @@ The zone and gmail stacks were made by prodbytes/dsp
 (`gitops/nu01/nu01-deploy.sh`); their templates here are the deployed ones
 with new header comments, deployed with the same parameters
 (`TenantId=nu01 DomainName=nu01.com`, `TenantId=nu01`), so a redeploy only
-adds the stack tags. The nu01.com and rc.nu01.com site records belong to
-`nu01-web` and `nu01-rc-web` ([deploy.md](deploy.md)); presence's records
+adds the stack tags. The nu01.com site records belong to `nu01-web`
+([deploy.md](deploy.md)); presence's records
 belong to its own stacks.
 
 ## Merging the app subzones
@@ -28,15 +28,17 @@ records in `nu01.com`, one project at a time:
 
 | Project | Subzone | Delegation (NS in nu01.com) made by | nu01-dns recreates | ACM validation CNAMEs copied |
 |---|---|---|---|---|
-| grigri | `Z087054988V7QH92N1FX` | hand | grigri., rc.grigri. (A/AAAA aliases); local.grigri. A 127.0.0.1, AAAA ::1 (3600 s) | 2 |
-| tabscan | `Z10277161AEN9OU2H73PJ` | hand | tabscan., rc.tabscan. (A/AAAA), the redirects to tabcam. that tabcam's `tabcam-old-domain` and `tabcam-rc-old-domain` stacks serve (local.tabscan. went with TabScan) | 2 |
-| rbacr | `Z0415297342E0C595290P` | stack `rbacr-zone` (`Delegation`) | rbacr., rc.rbacr. (A/AAAA); local.rbacr. A (3600 s); CAA `0 issue "amazon.com"`, `0 issuewild ";"` | 2 |
-| uplink | `Z04348662JLR2LAZSOI74` | stack `uplink-zone` (`Delegation`) | uplink., rc.uplink., sh.uplink. (A/AAAA) | 3 |
-| tabcam | `Z01245733BIHST1A417HE` | hand | tabcam., rc.tabcam. (A/AAAA); local.tabcam. A, AAAA (300 s); the SES records of stack `tabcam-email`: three Easy DKIM CNAMEs, mail.tabcam. MX and SPF TXT, _dmarc.tabcam. TXT (1800 s) | 2 |
+| grigri | `Z087054988V7QH92N1FX` | hand | grigri. (A/AAAA aliases); local.grigri. A 127.0.0.1, AAAA ::1 (3600 s) | 2 |
+| tabscan | `Z10277161AEN9OU2H73PJ` | hand | tabscan. (A/AAAA), the redirect to tabcam. that tabcam's `tabcam-old-domain` stack serves (local.tabscan. went with TabScan) | 2 |
+| rbacr | `Z0415297342E0C595290P` | stack `rbacr-zone` (`Delegation`) | rbacr. (A/AAAA); local.rbacr. A (3600 s); CAA `0 issue "amazon.com"`, `0 issuewild ";"` | 2 |
+| uplink | `Z04348662JLR2LAZSOI74` | stack `uplink-zone` (`Delegation`) | uplink., sh.uplink. (A/AAAA) | 3 |
+| tabcam | `Z01245733BIHST1A417HE` | hand | tabcam. (A/AAAA); local.tabcam. A, AAAA (300 s); the SES records of stack `tabcam-email`: three Easy DKIM CNAMEs, mail.tabcam. MX and SPF TXT, _dmarc.tabcam. TXT (1800 s) | 2 |
 
 The aliases point at CloudFront (`Z2FDTNDATAQYW2`); each distribution's
-domain is a parameter of `nu01-dns`. TTLs: the delegations in nu01.com are
-3600 s, the subzones' own NS records 172800 s (48 h), nu01.com's SOA record
+domain is a parameter of `nu01-dns`. The `rc.` aliases were removed on
+2026-11-30 with the RC stacks they pointed at; the ACM validation CNAMEs
+for the `rc.` certificates, in the subzones and in nu01.com, are stale.
+TTLs: the delegations in nu01.com are 3600 s, the subzones' own NS records 172800 s (48 h), nu01.com's SOA record
 900 s with a minimum of 60 s (lowered from 86400 s by the first migration).
 
 Where each project stands:
@@ -113,8 +115,7 @@ Example: a migration at 2026-10-15 10:00 UTC allows round 2 from 2026-10-17
      the rbacr stacks no longer use the zone; delete leftover records no
      stack owns first.
    - uplink: first remove the imports of `uplink-zone-HostedZoneId`
-     (uplink-web, uplink-rc-web, uplink-sh, uplink-acm-cert,
-     uplink-rc-acm-cert, uplink-github-deploy), then delete `uplink-zone`.
+     (uplink-web, uplink-sh, uplink-acm-cert, uplink-github-deploy), then delete `uplink-zone`.
    - If a zone stack's delete fails on its already-deleted `Delegation`,
      run it again with `--retain-resources Delegation`.
 

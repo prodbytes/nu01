@@ -45,25 +45,25 @@ project="${1:-}"
 case "$project" in
   grigri)
     SUBZONE=Z087054988V7QH92N1FX; PARAM=MigrateGrigri; NS_STACK=
-    HOSTS="grigri.nu01.com=GrigriDistribution rc.grigri.nu01.com=GrigriRcDistribution"
+    HOSTS="grigri.nu01.com=GrigriDistribution"
     OTHERS="local.grigri.nu01.com. A 3600 127.0.0.1
 local.grigri.nu01.com. AAAA 3600 ::1" ;;
   tabscan)
     SUBZONE=Z10277161AEN9OU2H73PJ; PARAM=MigrateTabscan; NS_STACK=
-    HOSTS="tabscan.nu01.com=TabscanDistribution rc.tabscan.nu01.com=TabscanRcDistribution"
+    HOSTS="tabscan.nu01.com=TabscanDistribution"
     OTHERS="" ;;
   rbacr)
     SUBZONE=Z0415297342E0C595290P; PARAM=MigrateRbacr; NS_STACK=rbacr-zone
-    HOSTS="rbacr.nu01.com=RbacrDistribution rc.rbacr.nu01.com=RbacrRcDistribution"
+    HOSTS="rbacr.nu01.com=RbacrDistribution"
     OTHERS="local.rbacr.nu01.com. A 3600 127.0.0.1
 rbacr.nu01.com. CAA 3600 0 issue \"amazon.com\"|0 issuewild \";\"" ;;
   uplink)
     SUBZONE=Z04348662JLR2LAZSOI74; PARAM=MigrateUplink; NS_STACK=uplink-zone
-    HOSTS="uplink.nu01.com=UplinkDistribution rc.uplink.nu01.com=UplinkRcDistribution sh.uplink.nu01.com=UplinkShDistribution"
+    HOSTS="uplink.nu01.com=UplinkDistribution sh.uplink.nu01.com=UplinkShDistribution"
     OTHERS="" ;;
   tabcam)
     SUBZONE=Z01245733BIHST1A417HE; PARAM=MigrateTabcam; NS_STACK=
-    HOSTS="tabcam.nu01.com=TabcamDistribution rc.tabcam.nu01.com=TabcamRcDistribution"
+    HOSTS="tabcam.nu01.com=TabcamDistribution"
     OTHERS="local.tabcam.nu01.com. A 300 127.0.0.1
 local.tabcam.nu01.com. AAAA 300 ::1
 7ia3hn2f7bxrr63itkejfcbsb27zjph3._domainkey.tabcam.nu01.com. CNAME 1800 7ia3hn2f7bxrr63itkejfcbsb27zjph3.dkim.amazonses.com
@@ -329,8 +329,8 @@ case "$project" in
     echo "         aws route53 change-resource-record-sets --hosted-zone-id $SUBZONE --change-batch file://empty.json"
     echo "         aws route53 delete-hosted-zone --id $SUBZONE" ;;
   rbacr|uplink)
-    echo "      2. once no stack imports or uses the zone (uplink: uplink-web, uplink-rc-web,"
-    echo "         uplink-sh, uplink-acm-cert, uplink-rc-acm-cert, uplink-github-deploy import"
+    echo "      2. once no stack imports or uses the zone (uplink: uplink-web,"
+    echo "         uplink-sh, uplink-acm-cert, uplink-github-deploy import"
     echo "         uplink-zone-HostedZoneId), delete records no stack owns, then the zone stack:"
     echo "         aws route53 list-resource-record-sets --hosted-zone-id $SUBZONE   # leftovers"
     echo "         aws cloudformation delete-stack --stack-name $NS_STACK"
