@@ -2,8 +2,7 @@
 # scripts/deploy.sh (stack nu01-web). It ends by checking that the live site
 # serves this tag's version and commit.
 #
-# A GA is tested on RC first: scripts/release-ga.sh refuses a commit without
-# an RC tag, or one https://rc.nu01.com doesn't serve.
+# scripts/release-ga.sh tags only commits on main.
 #
 # AWS access is keyless: GitHub's OIDC token is exchanged for the
 # nu01-github-deploy role (infra/github-deploy.yaml), which only trusts *GA

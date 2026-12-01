@@ -18,11 +18,13 @@ the files. The build writes `version.json`: version, commit and stage.
   refuses uncommitted changes, unpushed commits and existing tags.
   `DRY_RUN=1` only prints the tag.
 
-## RC before GA
+## GA
 
-GA is refused unless the commit is on `main`, carries an `*-RC*` tag, and
-https://rc.nu01.com/version.json reports that commit: a GA is always a
-commit that has been live on RC. The user checks the RC before GA is cut.
+GA is refused unless the commit is on `main`. It needs no RC: the rule that
+a GA be a commit live on https://rc.nu01.com was dropped on 2026-12-01,
+after the RC stack `nu01-rc-web` was deleted (2026-11-30). The user checks
+the site locally and says when to cut GA. `release-rc.sh` still works, but
+its Deploy RC run recreates `nu01-rc-web`.
 
 ## Pull requests
 

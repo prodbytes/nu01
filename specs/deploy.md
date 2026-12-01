@@ -11,6 +11,10 @@ and invalidates CloudFront, then smoke-tests the live site.
 | Workflow | [deploy.yml](../.github/workflows/deploy.yml), `*GA` tags | [deploy-rc.yml](../.github/workflows/deploy-rc.yml), `*RC*` tags and manual runs |
 | Role | `nu01-github-deploy` (`AWS_DEPLOY_ROLE_ARN`) | `nu01-github-deploy-rc` (`AWS_DEPLOY_RC_ROLE_ARN`) |
 
+The release candidate's stack `nu01-rc-web` was deleted on 2026-11-30, so
+https://rc.nu01.com doesn't answer. GA doesn't need it
+([release.md](release.md)); the next Deploy RC run would recreate it.
+
 - **Distribution:** HTTP/2 and 3, IPv6, TLS 1.2+, HTTPS only, the managed
   security headers. A CloudFront Function serves `index.html` for directory
   URIs and redirects `/es` to `/es/`. The bucket is private (OAC).

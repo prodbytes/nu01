@@ -42,14 +42,6 @@ rel="noopener"`, in [site/index.html](site/index.html) and in the bundles
 alike. Links within the site (the language links, `#article` hashes) stay
 in the same tab. The build fails on an external link without both.
 
-## RC before GA
-
-A release is tested on **https://rc.nu01.com** before it reaches
-https://nu01.com. Cut the RC (`bash scripts/release-rc.sh`), wait for Deploy
-RC, and let the user check it. Cut GA (`bash scripts/release-ga.sh`) only
-when the user says so; the script refuses a commit without an RC tag, or
-one rc.nu01.com doesn't serve.
-
 ## Do a barrel roll
 
 "Do a barrel roll" (also written "barrell roll") means: run a complete
@@ -62,11 +54,9 @@ cycle, in this order, stopping to report if any step fails:
    dev server (`devbox services up`), check every health line is ✅, and
    look at every language.
 3. **Merge** the open PRs into `main`.
-4. **Cut the RC**: an annotated tag on the merge commit at the tip of
-   `main` (see [specs/release.md](specs/release.md)), pushed so the Release
-   and Deploy RC workflows run.
-5. **Check the RC live**: wait for Deploy RC to finish, then confirm
-   https://rc.nu01.com/version.json reports the new tag's version and
-   commit. Report it, and wait for the user to check the RC.
-6. **Cut GA** only when the user approves the RC, then confirm
-   https://nu01.com/version.json reports the GA's version.
+4. **Report** the local check, and wait for the user's go.
+5. **Cut GA** only when the user says so: `bash scripts/release-ga.sh` on
+   the merge commit at the tip of `main` (see
+   [specs/release.md](specs/release.md)), then wait for Deploy to finish
+   and confirm https://nu01.com/version.json reports the GA's version and
+   commit.

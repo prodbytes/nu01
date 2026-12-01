@@ -136,3 +136,13 @@ spec.
    report to timestamped files under `reports/costs/YYYY/MM/` (git-ignored).
    No AWS setup was needed: the `project` and `tenancy` cost allocation tags
    were already active and backfilled ([cost-report.md](cost-report.md)).
+
+## 2026-12-01
+
+1. **Edit out the rule about RC.** The RC stacks were deleted on
+   2026-11-30, so a GA no longer has to be a commit live on
+   https://rc.nu01.com. CLAUDE.md dropped its "RC before GA" rule, and the
+   barrel roll now ends with the local check, the user's go and the GA.
+   `tag-release.sh` refuses a GA only off `main` (no RC tag or rc.nu01.com
+   check). README, [release.md](release.md), [deploy.md](deploy.md) and
+   the Deploy workflow's header say so.
