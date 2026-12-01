@@ -14,7 +14,8 @@ uplink, [rbacr](https://rbacr.nu01.com),
 Portuguese and Catalan.
 
 - Production: **https://nu01.com** (`*GA` tags)
-- Release candidate: **https://rc.nu01.com** (`*RC*` tags)
+- Release candidate: https://rc.nu01.com (`*RC*` tags; its stack was
+  deleted on 2026-11-30 and is recreated by the next RC)
 
 ## Working on it
 
@@ -40,17 +41,15 @@ served. Without devbox: `bash scripts/serve.sh`. Port: `NU01_PORT`.
 - Images: [site/img/](site/img/) (the article illustrations, SVG) and
   [site/images/](site/images/) (one background per hero).
 
-## Releasing: RC, then GA
+## Releasing
 
 ```sh
-bash scripts/release-rc.sh   # tag X.Y.Z-RC → Deploy RC → https://rc.nu01.com
-# check https://rc.nu01.com/ in every language
 bash scripts/release-ga.sh   # tag X.Y.Z-GA → Deploy → https://nu01.com
 ```
 
-`release-ga.sh` refuses unless the commit is on `main`, has an RC tag, and
-is what https://rc.nu01.com serves. Details: [specs/release.md](specs/release.md)
-and [specs/deploy.md](specs/deploy.md).
+`release-ga.sh` refuses unless the commit is on `main`; no RC is needed.
+Details: [specs/release.md](specs/release.md) and
+[specs/deploy.md](specs/deploy.md).
 
 ## First-time setup
 

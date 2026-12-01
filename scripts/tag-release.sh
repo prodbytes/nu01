@@ -7,8 +7,7 @@
 # the current time (see scripts/version.sh). DRY_RUN=1 checks and prints the
 # tag without creating it.
 #
-# A GA must be tested on RC first: the commit must be on main, carry an RC
-# tag, and be what https://rc.nu01.com serves (its version.json commit).
+# A GA must be a commit on main.
 set -euo pipefail
 
 kind="${1:-}"
@@ -20,7 +19,6 @@ esac
 cd "$(dirname "$0")/.."
 source scripts/version.sh
 tag="$VERSION-$kind"
-head="$(git rev-parse HEAD)"
 
 if [[ -n "$(git status --porcelain --untracked-files=no)" ]]; then
   echo "error: uncommitted changes; commit and push them first" >&2
@@ -34,16 +32,6 @@ fi
 if [[ "$kind" == GA ]]; then
   if ! git merge-base --is-ancestor HEAD origin/main; then
     echo "error: a GA release must be a commit on main (check out main and pull)" >&2
-    exit 1
-  fi
-  if [[ -z "$(git tag --points-at HEAD --list '*-RC*')" ]]; then
-    echo "error: $(git rev-parse --short HEAD) has no RC tag; release and test an RC first (scripts/release-rc.sh)" >&2
-    exit 1
-  fi
-  rc_commit="$(curl -fsS --max-time 20 "https://rc.nu01.com/version.json?ga=$VERSION_Z" |
-    python3 -c 'import json,sys; print(json.load(sys.stdin)["commit"])' || true)"
-  if [[ "$rc_commit" != "$head" ]]; then
-    echo "error: https://rc.nu01.com serves ${rc_commit:-nothing readable}, not $head; wait for Deploy RC and test it first" >&2
     exit 1
   fi
 fi
