@@ -38,37 +38,23 @@ Parameters:
   # Each host's CloudFront distribution domain name (defaults: the live
   # values on 2026-10-14; tabscan's and tabcam's on 2026-11-08, after
   # tabscan. became redirects to tabcam.). A changed distribution must be
-  # passed explicitly: an update keeps a parameter's previous value.
+  # passed explicitly: an update keeps a parameter's previous value. The rc.
+  # hosts were removed on 2026-11-30, when the RC stacks were deleted.
   GrigriDistribution:
     Type: String
     Default: d2psby6crjtnpu.cloudfront.net
-  GrigriRcDistribution:
-    Type: String
-    Default: d50j1qrcefc6d.cloudfront.net
   TabscanDistribution:
     Type: String
     Default: d3jrcrindtlu3h.cloudfront.net
-  TabscanRcDistribution:
-    Type: String
-    Default: d3sbat8xz4nbwz.cloudfront.net
   TabcamDistribution:
     Type: String
     Default: d2ovc608fesjg2.cloudfront.net
-  TabcamRcDistribution:
-    Type: String
-    Default: dbvmbxr2x46qc.cloudfront.net
   RbacrDistribution:
     Type: String
     Default: d3oqtadea79agl.cloudfront.net
-  RbacrRcDistribution:
-    Type: String
-    Default: d23p8ha7k0selu.cloudfront.net
   UplinkDistribution:
     Type: String
     Default: dkws024iwx3in.cloudfront.net
-  UplinkRcDistribution:
-    Type: String
-    Default: d302gaelqe85ho.cloudfront.net
   UplinkShDistribution:
     Type: String
     Default: d2deb1fjt1gs4u.cloudfront.net
@@ -95,8 +81,6 @@ Resources:
       RecordSets:
         - {Name: grigri.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref GrigriDistribution, EvaluateTargetHealth: false}}
         - {Name: grigri.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref GrigriDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.grigri.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref GrigriRcDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.grigri.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref GrigriRcDistribution, EvaluateTargetHealth: false}}
         - {Name: local.grigri.nu01.com, Type: A, TTL: '3600', ResourceRecords: [127.0.0.1]}
         - {Name: local.grigri.nu01.com, Type: AAAA, TTL: '3600', ResourceRecords: ['::1']}
 
@@ -108,8 +92,6 @@ Resources:
       RecordSets:
         - {Name: tabscan.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref TabscanDistribution, EvaluateTargetHealth: false}}
         - {Name: tabscan.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref TabscanDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.tabscan.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref TabscanRcDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.tabscan.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref TabscanRcDistribution, EvaluateTargetHealth: false}}
         # local.tabscan.nu01.com went with TabScan (tabcam's retire-tabscan.sh).
 
   RbacrRecords:
@@ -120,8 +102,6 @@ Resources:
       RecordSets:
         - {Name: rbacr.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref RbacrDistribution, EvaluateTargetHealth: false}}
         - {Name: rbacr.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref RbacrDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.rbacr.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref RbacrRcDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.rbacr.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref RbacrRcDistribution, EvaluateTargetHealth: false}}
         - {Name: local.rbacr.nu01.com, Type: A, TTL: '3600', ResourceRecords: [127.0.0.1]}
         # Only Amazon (ACM) may issue certificates for rbacr's names.
         - {Name: rbacr.nu01.com, Type: CAA, TTL: '3600', ResourceRecords: ['0 issue "amazon.com"', '0 issuewild ";"']}
@@ -134,8 +114,6 @@ Resources:
       RecordSets:
         - {Name: uplink.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref UplinkDistribution, EvaluateTargetHealth: false}}
         - {Name: uplink.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref UplinkDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.uplink.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref UplinkRcDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.uplink.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref UplinkRcDistribution, EvaluateTargetHealth: false}}
         - {Name: sh.uplink.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref UplinkShDistribution, EvaluateTargetHealth: false}}
         - {Name: sh.uplink.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref UplinkShDistribution, EvaluateTargetHealth: false}}
 
@@ -151,8 +129,6 @@ Resources:
       RecordSets:
         - {Name: tabcam.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref TabcamDistribution, EvaluateTargetHealth: false}}
         - {Name: tabcam.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref TabcamDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.tabcam.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref TabcamRcDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.tabcam.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref TabcamRcDistribution, EvaluateTargetHealth: false}}
         - {Name: local.tabcam.nu01.com, Type: A, TTL: '300', ResourceRecords: [127.0.0.1]}
         - {Name: local.tabcam.nu01.com, Type: AAAA, TTL: '300', ResourceRecords: ['::1']}
         - {Name: 7ia3hn2f7bxrr63itkejfcbsb27zjph3._domainkey.tabcam.nu01.com, Type: CNAME, TTL: '1800', ResourceRecords: [7ia3hn2f7bxrr63itkejfcbsb27zjph3.dkim.amazonses.com]}

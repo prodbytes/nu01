@@ -151,3 +151,11 @@ spec.
    records answer from nu01.com, every site answers HTTPS and SES still
    reports tabcam.nu01.com verified. Round 2 and the deletions wait until
    2026-11-10 10:46 UTC ([dns.md](dns.md)).
+
+## 2026-11-30
+
+1. **Delete every RC stack; they aren't used.** The `rc.` aliases for
+   grigri, tabscan, rbacr, uplink and tabcam pointed at the deleted RC
+   distributions. `nu01-dns` dropped them and their `<Project>RcDistribution`
+   parameters, and `migrate-subzone.sh` no longer lists `rc.` hosts
+   ([dns.md](dns.md)).
