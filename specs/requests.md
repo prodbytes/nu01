@@ -136,3 +136,11 @@ spec.
    report to timestamped files under `reports/costs/YYYY/MM/` (git-ignored).
    No AWS setup was needed: the `project` and `tenancy` cost allocation tags
    were already active and backfilled ([cost-report.md](cost-report.md)).
+
+## 2026-11-30
+
+1. **Delete every RC stack; they aren't used.** The 17 `tenancy=RC`
+   stacks of grigri, nu01, presence, rbacr, tabcam and uplink were deleted.
+   The monitor dropped
+   its 7 `rc.` checks, whose failures had put `nu01-monitor-errors` in
+   ALARM, and now checks the 7 GA endpoints ([monitor.md](monitor.md)).

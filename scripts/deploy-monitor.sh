@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Deploys the nu01-monitor stack (infra/monitor.yaml): a Lambda function
-# that checks every nu01 app endpoint, GA and RC, every 5 minutes, and an
+# that checks every nu01 app's GA endpoints every 5 minutes, and an
 # alarm that emails the nu01-health topic when checks fail. It replaced the
 # per-project Route 53 health checks.
 #
