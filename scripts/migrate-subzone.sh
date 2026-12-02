@@ -3,7 +3,7 @@
 # tabcam.nu01.com) into the nu01.com zone, without downtime and without
 # deleting anything that resolvers may still use. Admin-run, by hand.
 #
-#   scripts/migrate-subzone.sh <grigri|tabscan|rbacr|uplink|tabcam>
+#   scripts/migrate-subzone.sh <grigri|tabscan|rbacr|uplink>   (tabcam: done)
 #
 # Without CONFIRM=yes (the default, a dry run) it only reads: it checks the
 # subzone holds exactly the records nu01-dns will recreate, prints the
@@ -62,16 +62,10 @@ rbacr.nu01.com. CAA 3600 0 issue \"amazon.com\"|0 issuewild \";\"" ;;
     HOSTS="uplink.nu01.com=UplinkDistribution rc.uplink.nu01.com=UplinkRcDistribution sh.uplink.nu01.com=UplinkShDistribution"
     OTHERS="" ;;
   tabcam)
-    SUBZONE=Z01245733BIHST1A417HE; PARAM=MigrateTabcam; NS_STACK=
-    HOSTS="tabcam.nu01.com=TabcamDistribution rc.tabcam.nu01.com=TabcamRcDistribution"
-    OTHERS="local.tabcam.nu01.com. A 300 127.0.0.1
-local.tabcam.nu01.com. AAAA 300 ::1
-7ia3hn2f7bxrr63itkejfcbsb27zjph3._domainkey.tabcam.nu01.com. CNAME 1800 7ia3hn2f7bxrr63itkejfcbsb27zjph3.dkim.amazonses.com
-b75aeb46tkr4fymlrjebfiasreak7dci._domainkey.tabcam.nu01.com. CNAME 1800 b75aeb46tkr4fymlrjebfiasreak7dci.dkim.amazonses.com
-qczejvrcytyak2kfzpuiao6gohnmd3nc._domainkey.tabcam.nu01.com. CNAME 1800 qczejvrcytyak2kfzpuiao6gohnmd3nc.dkim.amazonses.com
-mail.tabcam.nu01.com. MX 1800 10 feedback-smtp.us-east-1.amazonses.com
-mail.tabcam.nu01.com. TXT 1800 \"v=spf1 include:amazonses.com ~all\"
-_dmarc.tabcam.nu01.com. TXT 1800 \"v=DMARC1; p=none\"" ;;
+    # Done: merged 2026-11-08, round 2 and the subzone's deletion on
+    # 2026-12-02; its old site names are CNAMEs to tabs.cam since.
+    echo "tabcam.nu01.com is merged into nu01.com and its subzone deleted: nothing to do" >&2
+    exit 0 ;;
   *) echo "usage: $0 <grigri|tabscan|rbacr|uplink|tabcam>" >&2; exit 2 ;;
 esac
 DOMAIN="$project.nu01.com"
