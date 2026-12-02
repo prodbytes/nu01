@@ -151,3 +151,19 @@ spec.
    records answer from nu01.com, every site answers HTTPS and SES still
    reports tabcam.nu01.com verified. Round 2 and the deletions wait until
    2026-11-10 10:46 UTC ([dns.md](dns.md)).
+
+## 2026-12-02
+
+1. **tabcam's round 2, and old names that survive a recreated
+   distribution** (asked from tabcam: "do it all", after rc.tabcam.nu01.com
+   stopped resolving). `tabcam-rc-web` was recreated on 2026-12-01 with a
+   new CloudFront distribution, but `nu01-dns` still aliased
+   rc.tabcam.nu01.com to the deleted one, so the name went dark and
+   tabcam's RC deploys failed their old-name check. tabcam.nu01.com and
+   rc.tabcam.nu01.com are now CNAMEs to tabs.cam and rc.tabs.cam (TTL
+   300 s), and the `TabcamDistribution` and `TabcamRcDistribution`
+   parameters are gone. tabcam did its round 2 (its site stacks validate
+   the old names in nu01.com and no longer write records to the subzone),
+   and the tabcam.nu01.com subzone was deleted. `migrate-subzone.sh tabcam`
+   now says there's nothing left to do ([dns.md](dns.md)).
+

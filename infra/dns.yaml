@@ -36,8 +36,8 @@ Parameters:
     AllowedValues: ['true', 'false']
     Default: 'false'
   # Each host's CloudFront distribution domain name (defaults: the live
-  # values on 2026-10-14; tabscan's and tabcam's on 2026-11-08, after
-  # tabscan. became redirects to tabcam.). A changed distribution must be
+  # values on 2026-10-14; tabscan's on 2026-11-08, after
+  # tabscan. became redirects to tabcam.; tabcam's are CNAMEs). A changed distribution must be
   # passed explicitly: an update keeps a parameter's previous value.
   GrigriDistribution:
     Type: String
@@ -51,12 +51,6 @@ Parameters:
   TabscanRcDistribution:
     Type: String
     Default: d3sbat8xz4nbwz.cloudfront.net
-  TabcamDistribution:
-    Type: String
-    Default: d2ovc608fesjg2.cloudfront.net
-  TabcamRcDistribution:
-    Type: String
-    Default: dbvmbxr2x46qc.cloudfront.net
   RbacrDistribution:
     Type: String
     Default: d3oqtadea79agl.cloudfront.net
@@ -139,7 +133,13 @@ Resources:
         - {Name: sh.uplink.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref UplinkShDistribution, EvaluateTargetHealth: false}}
         - {Name: sh.uplink.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref UplinkShDistribution, EvaluateTargetHealth: false}}
 
-  # tabcam's site aliases, its local name, and the SES records tabcam's
+  # tabcam's old site names, its local name, and the SES records tabcam's
+  # tabcam-email stack made in the subzone. The old names are CNAMEs to the
+  # names that replaced them (tabs.cam, rc.tabs.cam), whose distributions
+  # still answer to them and redirect them: an alias to a distribution
+  # went dark when tabcam-rc-web was recreated (2026-12-01), a CNAME
+  # follows whichever distribution tabs.cam's own zone points at. Then
+  # tabcam's
   # tabcam-email stack made in the subzone: Easy DKIM (the identity's three
   # tokens, fixed for as long as the SES identity exists), the custom MAIL
   # FROM (MX and SPF to SES in us-east-1) and DMARC.
@@ -149,10 +149,8 @@ Resources:
     Properties:
       HostedZoneId: !Ref HostedZoneId
       RecordSets:
-        - {Name: tabcam.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref TabcamDistribution, EvaluateTargetHealth: false}}
-        - {Name: tabcam.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref TabcamDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.tabcam.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref TabcamRcDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.tabcam.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref TabcamRcDistribution, EvaluateTargetHealth: false}}
+        - {Name: tabcam.nu01.com, Type: CNAME, TTL: '300', ResourceRecords: [tabs.cam]}
+        - {Name: rc.tabcam.nu01.com, Type: CNAME, TTL: '300', ResourceRecords: [rc.tabs.cam]}
         - {Name: local.tabcam.nu01.com, Type: A, TTL: '300', ResourceRecords: [127.0.0.1]}
         - {Name: local.tabcam.nu01.com, Type: AAAA, TTL: '300', ResourceRecords: ['::1']}
         - {Name: 7ia3hn2f7bxrr63itkejfcbsb27zjph3._domainkey.tabcam.nu01.com, Type: CNAME, TTL: '1800', ResourceRecords: [7ia3hn2f7bxrr63itkejfcbsb27zjph3.dkim.amazonses.com]}

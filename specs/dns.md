@@ -32,10 +32,15 @@ records in `nu01.com`, one project at a time:
 | tabscan | `Z10277161AEN9OU2H73PJ` | hand | tabscan., rc.tabscan. (A/AAAA), the redirects to tabcam. that tabcam's `tabcam-old-domain` and `tabcam-rc-old-domain` stacks serve (local.tabscan. went with TabScan) | 2 |
 | rbacr | `Z0415297342E0C595290P` | stack `rbacr-zone` (`Delegation`) | rbacr., rc.rbacr. (A/AAAA); local.rbacr. A (3600 s); CAA `0 issue "amazon.com"`, `0 issuewild ";"` | 2 |
 | uplink | `Z04348662JLR2LAZSOI74` | stack `uplink-zone` (`Delegation`) | uplink., rc.uplink., sh.uplink. (A/AAAA) | 3 |
-| tabcam | `Z01245733BIHST1A417HE` | hand | tabcam., rc.tabcam. (A/AAAA); local.tabcam. A, AAAA (300 s); the SES records of stack `tabcam-email`: three Easy DKIM CNAMEs, mail.tabcam. MX and SPF TXT, _dmarc.tabcam. TXT (1800 s) | 2 |
+| tabcam | `Z01245733BIHST1A417HE` | hand | tabcam., rc.tabcam. (A/AAAA; since 2026-12-02 CNAMEs to tabs.cam, rc.tabs.cam); local.tabcam. A, AAAA (300 s); the SES records of stack `tabcam-email`: three Easy DKIM CNAMEs, mail.tabcam. MX and SPF TXT, _dmarc.tabcam. TXT (1800 s) | 2 |
 
 The aliases point at CloudFront (`Z2FDTNDATAQYW2`); each distribution's
-domain is a parameter of `nu01-dns`. TTLs: the delegations in nu01.com are
+domain is a parameter of `nu01-dns`. tabcam's two are CNAMEs instead (TTL
+300 s), to the names that replaced them, `tabs.cam` and `rc.tabs.cam`, whose
+distributions still answer to the old names and redirect them: an alias
+pinned to a distribution went dark when `tabcam-rc-web` was recreated
+(2026-12-01) with a new one, while a CNAME follows whatever tabs.cam's own
+zone points at. TTLs: the delegations in nu01.com are
 3600 s, the subzones' own NS records 172800 s (48 h), nu01.com's SOA record
 900 s with a minimum of 60 s (lowered from 86400 s by the first migration).
 
@@ -47,7 +52,7 @@ Where each project stands:
 | tabscan | 2026-11-08 09:40 UTC | 2026-11-10 10:40 UTC | not yet |
 | grigri | 2026-11-08 | 2026-11-10 10:46 UTC | not yet |
 | uplink | 2026-11-08 | 2026-11-10 10:46 UTC | not yet |
-| tabcam | 2026-11-08 | 2026-11-10 10:46 UTC | not yet |
+| tabcam | 2026-11-08 | 2026-11-10 10:46 UTC | yes, 2026-12-02 (round 2 in tabcam: its site stacks validate the old names' certificates in nu01.com and no longer write their records) |
 
 ### Why this order
 
