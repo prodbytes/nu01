@@ -48,9 +48,6 @@ Parameters:
   RbacrDistribution:
     Type: String
     Default: d3oqtadea79agl.cloudfront.net
-  RbacrRcDistribution:
-    Type: String
-    Default: d23p8ha7k0selu.cloudfront.net
   UplinkDistribution:
     Type: String
     Default: dkws024iwx3in.cloudfront.net
@@ -108,8 +105,6 @@ Resources:
       RecordSets:
         - {Name: rbacr.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref RbacrDistribution, EvaluateTargetHealth: false}}
         - {Name: rbacr.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref RbacrDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.rbacr.nu01.com, Type: A, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref RbacrRcDistribution, EvaluateTargetHealth: false}}
-        - {Name: rc.rbacr.nu01.com, Type: AAAA, AliasTarget: {HostedZoneId: Z2FDTNDATAQYW2, DNSName: !Ref RbacrRcDistribution, EvaluateTargetHealth: false}}
         - {Name: local.rbacr.nu01.com, Type: A, TTL: '3600', ResourceRecords: [127.0.0.1]}
         # Only Amazon (ACM) may issue certificates for rbacr's names.
         - {Name: rbacr.nu01.com, Type: CAA, TTL: '3600', ResourceRecords: ['0 issue "amazon.com"', '0 issuewild ";"']}

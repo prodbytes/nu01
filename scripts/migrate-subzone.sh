@@ -55,7 +55,7 @@ local.grigri.nu01.com. AAAA 3600 ::1" ;;
 local.tabscan.nu01.com. AAAA 300 ::1" ;;
   rbacr)
     SUBZONE=Z0415297342E0C595290P; PARAM=MigrateRbacr; NS_STACK=rbacr-zone
-    HOSTS="rbacr.nu01.com=RbacrDistribution rc.rbacr.nu01.com=RbacrRcDistribution"
+    HOSTS="rbacr.nu01.com=RbacrDistribution"
     OTHERS="local.rbacr.nu01.com. A 3600 127.0.0.1
 rbacr.nu01.com. CAA 3600 0 issue \"amazon.com\"|0 issuewild \";\"" ;;
   uplink)
