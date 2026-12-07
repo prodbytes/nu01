@@ -21,7 +21,6 @@ Parameters:
     Default: |
       [
       {"url": "https://presence.nu01.com/health", "match": "\"status\":\"ok\""},
-      {"url": "https://rc.presence.nu01.com/health", "match": "\"status\":\"ok\""},
       {"url": "https://grigri.nu01.com/app/version.json", "match": "\"app_name\":\"grigri_app\""},
       {"url": "https://rc.grigri.nu01.com/app/version.json", "match": "\"app_name\":\"grigri_app\""},
       {"url": "https://grigri.nu01.com/api/health", "match": "\"ok\":true"},
@@ -29,7 +28,6 @@ Parameters:
       {"url": "https://tabcam.nu01.com/app/version.json", "match": "\"app_name\":\"tabcam_app\""},
       {"url": "https://rc.tabcam.nu01.com/app/version.json", "match": "\"app_name\":\"tabcam_app\""},
       {"url": "https://rbacr.nu01.com/health"},
-      {"url": "https://rc.rbacr.nu01.com/health"},
       {"url": "https://uplink.nu01.com/"},
       {"url": "https://rc.uplink.nu01.com/"},
       {"url": "https://uplink.nu01.com/health", "match": "\"status\": \"ok\""},

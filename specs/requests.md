@@ -136,3 +136,13 @@ spec.
    report to timestamped files under `reports/costs/YYYY/MM/` (git-ignored).
    No AWS setup was needed: the `project` and `tenancy` cost allocation tags
    were already active and backfilled ([cost-report.md](cost-report.md)).
+
+## 2026-12-06
+
+1. **Drop presence's and rbacr's RC.** Asked in the presence repo: "delete
+   all related to RC" (presence and rbacr now release GA only). The
+   monitor no longer checks `rc.presence.nu01.com/health` and
+   `rc.rbacr.nu01.com/health` ([monitor.md](monitor.md)), and `nu01-dns`
+   no longer holds the `rc.rbacr.nu01.com` A/AAAA aliases or the
+   `RbacrRcDistribution` parameter ([dns.md](dns.md)). The RC stages of
+   grigri, tabcam, tabscan and uplink are unchanged.
