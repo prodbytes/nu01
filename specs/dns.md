@@ -30,7 +30,7 @@ records in `nu01.com`, one project at a time:
 |---|---|---|---|---|
 | grigri | `Z087054988V7QH92N1FX` | hand | grigri., rc.grigri. (A/AAAA aliases); local.grigri. A 127.0.0.1, AAAA ::1 (3600 s) | 2 |
 | tabscan | `Z10277161AEN9OU2H73PJ` | hand | tabscan., rc.tabscan. (A/AAAA), the redirects to tabcam. that tabcam's `tabcam-old-domain` and `tabcam-rc-old-domain` stacks serve (local.tabscan. went with TabScan) | 2 |
-| rbacr | `Z0415297342E0C595290P` | stack `rbacr-zone` (`Delegation`) | rbacr., rc.rbacr. (A/AAAA); local.rbacr. A (3600 s); CAA `0 issue "amazon.com"`, `0 issuewild ";"` | 2 |
+| rbacr | `Z0415297342E0C595290P` | stack `rbacr-zone` (`Delegation`) | rbacr. (A/AAAA); local.rbacr. A (3600 s); CAA `0 issue "amazon.com"`, `0 issuewild ";"` | 2 |
 | uplink | `Z04348662JLR2LAZSOI74` | stack `uplink-zone` (`Delegation`) | uplink., rc.uplink., sh.uplink. (A/AAAA) | 3 |
 | tabcam | `Z01245733BIHST1A417HE` | hand | tabcam., rc.tabcam. (A/AAAA; since 2026-12-02 CNAMEs to tabs.cam, rc.tabs.cam); local.tabcam. A, AAAA (300 s); the SES records of stack `tabcam-email`: three Easy DKIM CNAMEs, mail.tabcam. MX and SPF TXT, _dmarc.tabcam. TXT (1800 s) | 2 |
 
@@ -52,7 +52,7 @@ Where each project stands:
 | tabscan | 2026-11-08 09:40 UTC | 2026-11-10 10:40 UTC | not yet |
 | grigri | 2026-11-08 | 2026-11-10 10:46 UTC | not yet |
 | uplink | 2026-11-08 | 2026-11-10 10:46 UTC | not yet |
-| tabcam | 2026-11-08 | 2026-11-10 10:46 UTC | yes, 2026-12-02 (round 2 in tabcam: its site stacks validate the old names' certificates in nu01.com and no longer write their records) |
+| tabcam | 2026-11-08 | 2026-11-10 10:46 UTC | not yet: round 2 done in tabcam on 2026-12-02 (its site stacks validate the old names' certificates in nu01.com and write no records there); stack `tabcam-email` still owns its six SES records in the subzone |
 
 ### Why this order
 

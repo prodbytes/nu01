@@ -54,7 +54,7 @@ local.grigri.nu01.com. AAAA 3600 ::1" ;;
     OTHERS="" ;;
   rbacr)
     SUBZONE=Z0415297342E0C595290P; PARAM=MigrateRbacr; NS_STACK=rbacr-zone
-    HOSTS="rbacr.nu01.com=RbacrDistribution rc.rbacr.nu01.com=RbacrRcDistribution"
+    HOSTS="rbacr.nu01.com=RbacrDistribution"
     OTHERS="local.rbacr.nu01.com. A 3600 127.0.0.1
 rbacr.nu01.com. CAA 3600 0 issue \"amazon.com\"|0 issuewild \";\"" ;;
   uplink)
@@ -62,9 +62,10 @@ rbacr.nu01.com. CAA 3600 0 issue \"amazon.com\"|0 issuewild \";\"" ;;
     HOSTS="uplink.nu01.com=UplinkDistribution rc.uplink.nu01.com=UplinkRcDistribution sh.uplink.nu01.com=UplinkShDistribution"
     OTHERS="" ;;
   tabcam)
-    # Done: merged 2026-11-08, round 2 and the subzone's deletion on
-    # 2026-12-02; its old site names are CNAMEs to tabs.cam since.
-    echo "tabcam.nu01.com is merged into nu01.com and its subzone deleted: nothing to do" >&2
+    # Done: merged 2026-11-08, round 2 on 2026-12-02 (from the tabcam
+    # repository); its old site names are CNAMEs to tabs.cam since
+    # 2026-12-23. Its subzone goes once tabcam-email no longer uses it.
+    echo "tabcam.nu01.com is merged into nu01.com (round 2 done): nothing to do here" >&2
     exit 0 ;;
   *) echo "usage: $0 <grigri|tabscan|rbacr|uplink|tabcam>" >&2; exit 2 ;;
 esac
