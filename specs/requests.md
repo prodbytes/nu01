@@ -137,6 +137,21 @@ spec.
    No AWS setup was needed: the `project` and `tenancy` cost allocation tags
    were already active and backfilled ([cost-report.md](cost-report.md)).
 
+## 2026-11-08
+
+1. **Merge the remaining app subzones into nu01.com and delete them, to
+   save costs.** A check found none of the records of grigri., tabscan.,
+   uplink. or tabcam.nu01.com in nu01.com yet (only their delegations), so
+   nothing was deleted. `nu01-dns` gained a `MigrateTabcam` switch holding
+   tabcam's aliases, local name and SES email records (DKIM, MAIL FROM,
+   DMARC); tabscan's group lost local.tabscan. (deleted with TabScan) and
+   its distribution defaults now name the redirect distributions.
+   `scripts/migrate-subzone.sh` gained `tabcam`. Round 1 ran for tabscan,
+   grigri, uplink and tabcam: their delegations are gone, all 37 subzone
+   records answer from nu01.com, every site answers HTTPS and SES still
+   reports tabcam.nu01.com verified. Round 2 and the deletions wait until
+   2026-11-10 10:46 UTC ([dns.md](dns.md)).
+
 ## 2026-12-06
 
 1. **Drop presence's and rbacr's RC.** Asked in the presence repo: "delete
@@ -146,3 +161,21 @@ spec.
    no longer holds the `rc.rbacr.nu01.com` A/AAAA aliases or the
    `RbacrRcDistribution` parameter ([dns.md](dns.md)). The RC stages of
    grigri, tabcam, tabscan and uplink are unchanged.
+
+## 2026-12-23
+
+1. **tabcam's old names survive a recreated distribution** (asked from
+   tabcam on 2026-12-02: "do it all", after rc.tabcam.nu01.com stopped
+   resolving). `tabcam-rc-web` was recreated on 2026-12-01 with a new
+   CloudFront distribution, but `nu01-dns` still aliased
+   rc.tabcam.nu01.com to the deleted one, so the name went dark and
+   tabcam's RC deploys failed their old-name check (fixed by hand on
+   2026-12-02). tabcam.nu01.com and rc.tabcam.nu01.com are now CNAMEs to
+   tabs.cam and rc.tabs.cam (TTL 300 s), and the `TabcamDistribution` and
+   `TabcamRcDistribution` parameters are gone; deployed. This branch
+   carries #19's template (deployed since 2026-11-08) and #27's, as the
+   stack has them. tabcam did its round 2 on 2026-12-02 (its site stacks
+   validate the old names in nu01.com and write no records to the
+   subzone); the subzone stays while `tabcam-email` owns records in it.
+   `migrate-subzone.sh tabcam` says there's nothing left to do
+   ([dns.md](dns.md)).
